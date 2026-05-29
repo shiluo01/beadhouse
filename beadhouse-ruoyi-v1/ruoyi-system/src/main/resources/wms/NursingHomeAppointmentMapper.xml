@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cyl.wms.mapper.NursingHomeAppointmentMapper">
+    
+    <resultMap type="NursingHomeAppointment" id="NursingHomeAppointmentResult">
+        <result property="appointmentId" column="appointment_id"/>
+        <result property="bookerName" column="booker_name"/>
+        <result property="bookerPhone" column="booker_phone"/>
+        <result property="bookerIdCard" column="booker_id_card"/>
+        <result property="elderName" column="elder_name"/>
+        <result property="elderGender" column="elder_gender"/>
+        <result property="elderAge" column="elder_age"/>
+        <result property="elderIdCard" column="elder_id_card"/>
+        <result property="serviceType" column="service_type"/>
+        <result property="appointmentDate" column="appointment_date"/>
+        <result property="appointmentTimeSlot" column="appointment_time_slot"/>
+        <result property="appointmentStatus" column="appointment_status"/>
+        <result property="handlerName" column="handler_name"/>
+        <result property="handleTime" column="handle_time"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectNursingHomeAppointmentVo">
+        select appointment_id, booker_name, booker_phone, booker_id_card, elder_name, elder_gender, elder_age, elder_id_card, service_type, appointment_date, appointment_time_slot, appointment_status, handler_name, handle_time, remark, create_time, update_time  from nursing_home_appointment
+    </sql>
+
+    <select id="selectByEntity" parameterType="NursingHomeAppointment" resultMap="NursingHomeAppointmentResult">
+        <include refid="selectNursingHomeAppointmentVo"/>
+        <where>  
+            <if test="bookerName != null  and bookerName != ''"> and booker_name like concat('%', #{bookerName}, '%')</if>
+            <if test="bookerPhone != null  and bookerPhone != ''"> and booker_phone = #{bookerPhone}</if>
+            <if test="bookerIdCard != null  and bookerIdCard != ''"> and booker_id_card = #{bookerIdCard}</if>
+            <if test="elderName != null  and elderName != ''"> and elder_name like concat('%', #{elderName}, '%')</if>
+            <if test="elderGender != null  and elderGender != ''"> and elder_gender = #{elderGender}</if>
+            <if test="elderAge != null "> and elder_age = #{elderAge}</if>
+            <if test="elderIdCard != null  and elderIdCard != ''"> and elder_id_card = #{elderIdCard}</if>
+            <if test="serviceType != null  and serviceType != ''"> and service_type = #{serviceType}</if>
+            <if test="appointmentDate != null "> and appointment_date = #{appointmentDate}</if>
+            <if test="appointmentTimeSlot != null  and appointmentTimeSlot != ''"> and appointment_time_slot = #{appointmentTimeSlot}</if>
+            <if test="appointmentStatus != null  and appointmentStatus != ''"> and appointment_status = #{appointmentStatus}</if>
+            <if test="handlerName != null  and handlerName != ''"> and handler_name like concat('%', #{handlerName}, '%')</if>
+            <if test="handleTime != null "> and handle_time = #{handleTime}</if>
+        </where>
+    </select>
+
+    <update id="updateDelFlagByIds">
+        update nursing_home_appointment set del_flag=1
+        <where>
+            appointment_id in <foreach collection="ids" open="(" item="it" close=")" separator=",">#{it}</foreach>
+        </where>
+    </update>
+</mapper>
